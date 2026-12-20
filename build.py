@@ -2,6 +2,9 @@
 """Build the static site: convert Markdown pages in content/ to HTML in docs/,
 injecting the menu from menu.yaml into every page using template.html.
 
+index.md becomes docs/index.html (served at the site root).
+Every other page <name>.md becomes docs/<name>/index.html (served at /site/<name>/).
+
 Usage: python3 build.py
 Optional: pip install markdown  (richer Markdown support; a minimal
 built-in fallback converter is used otherwise).
@@ -65,7 +68,10 @@ def main():
     template = (ROOT / "template.html").read_text()
     OUT.mkdir(exist_ok=True)
     menu_html = "\n".join(
-        f'      <li><a href="/site/{slug}/">{label}</a></li>' for slug, label in menu
+        f'      <li><a href="/site/{slug}/">{label}</a></li>'
+        if slug != "index" else
+        f'      <li><a href="/site/">{label}</a></li>'
+        for slug, label in menu
     )
     for f in CONTENT.glob("*.md"):
         title = f.stem.replace("-", " ").replace("_", " ").title()
@@ -73,9 +79,12 @@ def main():
         page = (template.replace("{{MENU}}", menu_html)
                         .replace("{{TITLE}}", html_mod.escape(title))
                         .replace("{{CONTENT}}", body))
-        target = OUT / f.stem
-        target.mkdir(exist_ok=True)
-        (target / "index.html").write_text(page)
+        if f.stem == "index":
+            (OUT / "index.html").write_text(page)
+        else:
+            target = OUT / f.stem
+            target.mkdir(exist_ok=True)
+            (target / "index.html").write_text(page)
         print(f"built {f.stem}")
     (OUT / ".nojekyll").write_text("")
 
