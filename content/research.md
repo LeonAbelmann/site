@@ -7,7 +7,7 @@ with fluids. I currently address two main fields.
 
 ## Magnetism in life sciences
 
-![Magnetotactic Bacterium](../images/spike.png)
+<img src="../images/spike.png" alt="Magnetotactic Bacterium" style="height:140px;float:right;margin:0 0 1em 1em;">
 
 Magnetism combines well with organisms, since magnetic fields penetrate in
 most aqueous solutions and hardly interact with bio-chemical processes.
@@ -26,7 +26,7 @@ medical micro-robots.
 
 ## Magnetically assisted three-dimensional self-assembly
 
-[![Cylinders3D](../images/cylinders3D.png)](http://eprints.eemcs.utwente.nl/17411/)
+<a href="http://eprints.eemcs.utwente.nl/17411/"><img src="../images/cylinders3D.png" alt="Cylinders3D" style="height:140px;float:right;margin:0 0 1em 1em;"></a>
 
 As mind-blowing as the achievements of lithography based micro-fabrication may
 be, the techniques remain essentially two-dimensional. In MEMS, this severely
@@ -41,3 +41,5 @@ the interacting forces between particles, using either magnetic particles or
 non-magnetic particles in magnetic fluids. We transfer fundamental knowledge
 obtained at the millimeter scale to the micro- and nano-domain, and are
 especially interested in particles with low symmetry.
+
+<div style="clear:both"></div>

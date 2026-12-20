@@ -49,7 +49,13 @@ def md_to_html(text):
                 out.append("</ul>")
                 in_list = False
             continue
+        # raw HTML lines pass through unchanged (e.g. <img>, <script>)
+        if s.startswith("<") and s.endswith(">"):
+            out.append(s)
+            continue
         s = html_mod.escape(s)
+        # Markdown image syntax ![alt](src) -> <img>
+        s = re.sub(r"!\[(.*?)\]\((.+?)\)", r'<img src="\2" alt="\1">', s)
         s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
         s = re.sub(r"\[(.+?)\]\((.+?)\)", r'<a href="\2">\1</a>', s)
         hm = re.match(r"^(#{1,6})\s+(.*)", s)
