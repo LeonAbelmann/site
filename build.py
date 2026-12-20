@@ -5,6 +5,10 @@ injecting the menu from menu.yaml into every page using template.html.
 index.md becomes docs/index.html (served at the site root).
 Every other page <name>.md becomes docs/<name>/index.html (served at /site/<name>/).
 
+All links and the stylesheet are RELATIVE, so the generated docs/ directory
+works identically when opened directly from disk (file://), served by
+'python3 -m http.server -d docs', or deployed on GitHub Pages.
+
 Usage: python3 build.py
 Optional: pip install markdown  (richer Markdown support; a minimal
 built-in fallback converter is used otherwise).
@@ -68,25 +72,40 @@ def main():
     menu = load_menu()
     template = (ROOT / "template.html").read_text()
     OUT.mkdir(exist_ok=True)
-    menu_html = "\n".join(
-        f'      <li><a href="/site/{slug}/">{label}</a></li>'
-        if slug != "index" else
-        f'      <li><a href="/site/">{label}</a></li>'
-        for slug, label in menu
-    )
+
+    def menu_html(prefix, home):
+        # prefix: "./" for the root page, "../" for subpages
+        items = []
+        for slug, label in menu:
+            href = home if slug == "index" else f"{prefix}{slug}/"
+            items.append(f'      <li><a href="{href}">{label}</a></li>')
+        return "\n".join(items)
+
     for f in CONTENT.glob("*.md"):
         title = f.stem.replace("-", " ").replace("_", " ").title()
         body = md_to_html(f.read_text())
-        page = (template.replace("{{MENU}}", menu_html)
-                        .replace("{{TITLE}}", html_mod.escape(title))
-                        .replace("{{CONTENT}}", body))
         if f.stem == "index":
+            # root page: links relative to docs/
+            menu_html_str, css, home = menu_html("./", "./"), "style.css", "./"
+            page = (template.replace("{{MENU}}", menu_html_str)
+                             .replace("{{TITLE}}", html_mod.escape(title))
+                             .replace("{{CSS}}", css)
+                             .replace("{{HOME}}", home)
+                             .replace("{{CONTENT}}", body))
             (OUT / "index.html").write_text(page)
         else:
+            # subpage: links go one level up
+            menu_html_str, css, home = menu_html("../", "../"), "../style.css", "../"
+            page = (template.replace("{{MENU}}", menu_html_str)
+                             .replace("{{TITLE}}", html_mod.escape(title))
+                             .replace("{{CSS}}", css)
+                             .replace("{{HOME}}", home)
+                             .replace("{{CONTENT}}", body))
             target = OUT / f.stem
             target.mkdir(exist_ok=True)
             (target / "index.html").write_text(page)
         print(f"built {f.stem}")
+
     # copy shared assets so the published site can load them
     for asset in ("style.css",):
         src = ROOT / asset
