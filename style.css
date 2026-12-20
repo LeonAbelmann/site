@@ -1,0 +1,12 @@
+:root { --ink:#222; --accent:#0a5; --bg:#fdfdfc; }
+* { box-sizing: border-box; }
+body { margin:0 auto; font-family: Georgia, serif; color:var(--ink); background:var(--bg);
+       line-height:1.6; max-width: 900px; padding: 0 1rem; }
+header h1 a { color:var(--ink); text-decoration:none; }
+nav ul { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:0 1.2rem;
+         border-bottom:2px solid var(--accent); }
+nav a { text-decoration:none; color:#555; }
+nav a:hover { color:var(--accent); }
+main { min-height: 60vh; }
+footer { border-top:1px solid #ddd; color:#888; font-size:0.85rem; margin-top:2rem; }
+a { color: var(--accent); }

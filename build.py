@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Build the static site: convert Markdown pages in content/ to HTML in docs/,
+injecting the menu from menu.yaml into every page using template.html.
+
+Usage: python3 build.py
+Optional: pip install markdown  (richer Markdown support; a minimal
+built-in fallback converter is used otherwise).
+"""
+import re
+import pathlib
+import html as html_mod
+
+ROOT = pathlib.Path(__file__).parent
+CONTENT = ROOT / "content"
+OUT = ROOT / "docs"
+
+
+def load_menu():
+    menu = []
+    for line in (ROOT / "menu.yaml").read_text().splitlines():
+        line = line.strip()
+        if line.startswith("#") or not line:
+            continue
+        m = re.match(r"-\s*(\w+)\s*:\s*(.+)$", line)
+        if m:
+            menu.append((m.group(1), m.group(2).strip()))
+    return menu
+
+
+def md_to_html(text):
+    try:
+        import markdown  # optional, richer support if installed
+        return markdown.markdown(text)
+    except ImportError:
+        pass
+    out, in_list = [], False
+    for line in text.splitlines():
+        s = line.strip()
+        if not s:
+            if in_list:
+                out.append("</ul>")
+                in_list = False
+            continue
+        s = html_mod.escape(s)
+        s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+        s = re.sub(r"\[(.+?)\]\((.+?)\)", r'<a href="\2">\1</a>', s)
+        hm = re.match(r"^(#{1,6})\s+(.*)", s)
+        if hm:
+            lvl = len(hm.group(1))
+            out.append(f"<h{lvl}>{hm.group(2)}</h{lvl}>")
+        elif s.startswith("- "):
+            if not in_list:
+                out.append("<ul>")
+                in_list = True
+            out.append(f"<li>{s[2:]}</li>")
+        else:
+            out.append(f"<p>{s}</p>")
+    if in_list:
+        out.append("</ul>")
+    return "\n".join(out)
+
+
+def main():
+    menu = load_menu()
+    template = (ROOT / "template.html").read_text()
+    OUT.mkdir(exist_ok=True)
+    menu_html = "\n".join(
+        f'      <li><a href="/site/{slug}/">{label}</a></li>' for slug, label in menu
+    )
+    for f in CONTENT.glob("*.md"):
+        title = f.stem.replace("-", " ").replace("_", " ").title()
+        body = md_to_html(f.read_text())
+        page = (template.replace("{{MENU}}", menu_html)
+                        .replace("{{TITLE}}", html_mod.escape(title))
+                        .replace("{{CONTENT}}", body))
+        target = OUT / f.stem
+        target.mkdir(exist_ok=True)
+        (target / "index.html").write_text(page)
+        print(f"built {f.stem}")
+    (OUT / ".nojekyll").write_text("")
+
+
+if __name__ == "__main__":
+    main()
