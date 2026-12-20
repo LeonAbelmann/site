@@ -10,6 +10,7 @@ Optional: pip install markdown  (richer Markdown support; a minimal
 built-in fallback converter is used otherwise).
 """
 import re
+import shutil
 import pathlib
 import html as html_mod
 
@@ -86,6 +87,11 @@ def main():
             target.mkdir(exist_ok=True)
             (target / "index.html").write_text(page)
         print(f"built {f.stem}")
+    # copy shared assets so the published site can load them
+    for asset in ("style.css",):
+        src = ROOT / asset
+        if src.exists():
+            shutil.copy(src, OUT / asset)
     (OUT / ".nojekyll").write_text("")
 
 
