@@ -1,12 +1,13 @@
 # Menu structure - THE single place to edit your navigation.
 # Add a line "  - filename: Label" to add a page, then commit.
 # filename must match a file in content/ (without .md).
+# Structure copied from the old Joomla site (Wayback Machine, Jan 2026).
 menu:
   - index: Home
   - research: Research
-  # Draft: the full menu of the old Joomla site could not yet be read from
-  # the Wayback Machine (rate-limited). Known pages so far: Research, Contact.
-  # Add items like:
-  # - publications: Publications
-  # - teaching: Teaching
+  - publications: Publications
+  - videos: Videos
+  - education: Education
+  - students: Students and Postdocs
+  - cv: Curriculum Vitae
   - contact: Contact
