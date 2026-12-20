@@ -1,1 +1,6 @@
-docs/*
+# Generated site output (rebuilt by build.py and by GitHub Actions)
+docs/
+
+# OS / Python noise
+.DS_Store
+__pycache__/

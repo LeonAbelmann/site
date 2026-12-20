@@ -111,6 +111,9 @@ def main():
         src = ROOT / asset
         if src.exists():
             shutil.copy(src, OUT / asset)
+    img_src = ROOT / "images"
+    if img_src.is_dir():
+        shutil.copytree(img_src, OUT / "images", dirs_exist_ok=True)
     (OUT / ".nojekyll").write_text("")
 
 
