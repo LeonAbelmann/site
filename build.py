@@ -23,9 +23,20 @@ CONTENT = ROOT / "content"
 OUT = ROOT / "docs"
 
 
+def read_text(path):
+    """Read a text file: prefer UTF-8, fall back to Latin-1 for files
+    saved with a legacy encoding (e.g. an editor that wrote ANSI)."""
+    data = path.read_bytes()
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        print(f"warning: {path} is not valid UTF-8, reading as Latin-1")
+        return data.decode("latin-1")
+
+
 def load_menu():
     menu = []
-    for line in (ROOT / "menu.yaml").read_text().splitlines():
+    for line in read_text(ROOT / "menu.yaml").splitlines():
         line = line.strip()
         if line.startswith("#") or not line:
             continue
@@ -76,7 +87,7 @@ def md_to_html(text):
 
 def main():
     menu = load_menu()
-    template = (ROOT / "template.html").read_text()
+    template = read_text(ROOT / "template.html")
     OUT.mkdir(exist_ok=True)
 
     def menu_html(prefix, home):
@@ -89,7 +100,7 @@ def main():
 
     for f in CONTENT.glob("*.md"):
         title = f.stem.replace("-", " ").replace("_", " ").title()
-        body = md_to_html(f.read_text())
+        body = md_to_html(read_text(f))
         if f.stem == "index":
             # root page: links relative to docs/
             prefix = ""
