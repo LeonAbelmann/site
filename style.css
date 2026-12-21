@@ -15,14 +15,14 @@ nav a { text-decoration:none; color:#555;
         font-family:'Helvetica Neue',Arial,sans-serif; font-size:.95rem; }
 nav a:hover { color:var(--accent); }
 .banner { background:var(--banner); color:#fff;
-          display:flex; align-items:center; gap:1.3rem;
-          padding:1.2rem 1.3rem; margin:0 0 .8rem; border-radius:4px; }
-.portrait { width:140px; height:140px; object-fit:cover;
-            border-radius:50%; border:3px solid #fff; flex:0 0 auto;
+          display:flex; align-items:center; gap:.9rem;
+          padding:.35rem .9rem; margin:0 0 .8rem; border-radius:4px; }
+.portrait { width:42px; height:42px; object-fit:cover;
+            border-radius:50%; border:2px solid #fff; flex:0 0 auto;
             display:block; }
-.quote { font-style:italic; font-size:1.02rem; line-height:1.5; }
-.quote-author { display:block; margin-top:.5rem; font-style:normal;
-                font-size:.88rem; color:#c7d4e8; }
+.quote { font-style:italic; font-size:.95rem; line-height:1.4; }
+.quote-author { display:block; font-style:normal;
+                font-size:.8rem; color:#c7d4e8; }
 main { min-height: 55vh; }
 main h1, main h2, main h3 { font-family:'Helvetica Neue',Arial,sans-serif;
         line-height:1.25; }
