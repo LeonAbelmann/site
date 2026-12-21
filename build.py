@@ -92,28 +92,28 @@ def main():
         body = md_to_html(f.read_text())
         if f.stem == "index":
             # root page: links relative to docs/
+            prefix = ""
             menu_html_str, css, home = menu_html("./", "./"), "style.css", "./"
-            page = (template.replace("{{MENU}}", menu_html_str)
-                             .replace("{{TITLE}}", html_mod.escape(title))
-                             .replace("{{CSS}}", css)
-                             .replace("{{HOME}}", home)
-                             .replace("{{CONTENT}}", body))
-            (OUT / "index.html").write_text(page)
         else:
             # subpage: links go one level up
+            prefix = "../"
             menu_html_str, css, home = menu_html("../", "../"), "../style.css", "../"
-            page = (template.replace("{{MENU}}", menu_html_str)
-                             .replace("{{TITLE}}", html_mod.escape(title))
-                             .replace("{{CSS}}", css)
-                             .replace("{{HOME}}", home)
-                             .replace("{{CONTENT}}", body))
+        page = (template.replace("{{MENU}}", menu_html_str)
+                         .replace("{{TITLE}}", html_mod.escape(title))
+                         .replace("{{CSS}}", css)
+                         .replace("{{HOME}}", home)
+                         .replace("{{PREFIX}}", prefix)
+                         .replace("{{CONTENT}}", body))
+        if f.stem == "index":
+            (OUT / "index.html").write_text(page)
+        else:
             target = OUT / f.stem
             target.mkdir(exist_ok=True)
             (target / "index.html").write_text(page)
         print(f"built {f.stem}")
 
     # copy shared assets so the published site can load them
-    for asset in ("style.css",):
+    for asset in ("style.css", "quotes.js"):
         src = ROOT / asset
         if src.exists():
             shutil.copy(src, OUT / asset)

@@ -1,4 +1,4 @@
-VCard: [LeonAbelmann.vcf](https://web.archive.org/web/20260114195058/https://smi.tudelft.nl/leon/images/LeonAbelmann.vcf)
+VCard: [LeonAbelmann.vcf](images/LeonAbelmann.vcf)
 
 ### Delft University of Technology
 
