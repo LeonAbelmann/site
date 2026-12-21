@@ -20,6 +20,12 @@ jobs:
           python-version: "3.12"
       - run: pip install markdown
       - run: python3 build.py
+      - name: Show what was built
+        run: |
+          echo "--- repo content/ ---"
+          ls -la content/ || true
+          echo "--- docs/ ---"
+          find docs -type f -printf "%s bytes  %p\n" | sort -k2 || true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
