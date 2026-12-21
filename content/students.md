@@ -16,6 +16,6 @@ PhD students with whom I am proud to have been working with in the past
 * [Antoine Legrain](http://eprints.eemcs.utwente.nl/25646/) "Elastocapillary self-folding of micro-machined structures"
 * [Laurens Alink](http://doc.utwente.nl/100374/) "Magnetic Interaction in 2D and 3D arrays"
 * [Kodai Hatakeyama](https://research.utwente.nl/en/publications/challenges-of-scanning-hall-microscopy-using-batch-fabricated-pro) "Challenges of scanning hall microscopy using batch fabricated probes"
-* [Per LÃ¼thman](https://research.utwente.nl/en/publications/macroscopic-magnetic-self-assembly) "Macroscopic Magnetic Self-assembly"
+* [Per Löthman](https://research.utwente.nl/en/publications/macroscopic-magnetic-self-assembly) "Macroscopic Magnetic Self-assembly"
 * [Marc Pichel](https://research.utwente.nl/en/publications/the-behaviour-of-magnetotactic-bacteria-in-changing-magnetic-fiel) "The behaviour of magnetotactic bacteria in changing magnetic fields"
 * [Tijmen Hageman](https://research.utwente.nl/en/publications/observing-magnetic-objects-in-fluids) "Observing magnetic objects in fluids"

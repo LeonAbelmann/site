@@ -7,6 +7,7 @@ VCard: [LeonAbelmann.vcf](images/LeonAbelmann.vcf)
 * 2628 CD Delft
 * The Netherlands
 
+
 * E-mail: <span id="c-e"></span>
 * Phone: <span id="c-p"></span>
 

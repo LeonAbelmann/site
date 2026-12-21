@@ -1,4 +1,4 @@
-A collection of videos that represent some fun research we did.
+A collection of videos that representing some of the research we did.
 
 ## Magnetic self-assembly
 
