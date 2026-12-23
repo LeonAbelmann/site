@@ -124,7 +124,8 @@ def main():
         print(f"built {f.stem}")
 
     # copy shared assets so the published site can load them
-    for asset in ("style.css", "quotes.js"):
+    # (CNAME tells GitHub Pages which custom domain this site is served on)
+    for asset in ("style.css", "quotes.js", "CNAME"):
         src = ROOT / asset
         if src.exists():
             shutil.copy(src, OUT / asset)
