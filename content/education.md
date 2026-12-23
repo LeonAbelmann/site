@@ -2,7 +2,7 @@
 
 2026/2027
 
-* [Track Coordinator Medical Devices](https://www.tudelft.nl/onderwijs/opleidingen/masters/biomedical-engineering/msc-biomedical-engineering) (Master BME)
+* [Track Coordinator Medical Devices](https://www.tudelft.nl/onderwijs/opleidingen/masters/bme/msc-biomedical-engineering) (Master BME)
 * [Electrical Engineering for the Next Generation](https://bioelectronics.tudelft.nl/Education/coursedetail.php?mi=218) (Bachelor EE)
 * [Linear Circuits A](https://bioelectronics.tudelft.nl/Education/coursedetail.php?mi=71) (Lab sessions, Bachelor EE)
 * [IP1 Booming Bass](https://bioelectronics.tudelft.nl/Education/coursedetail.php?mi=223) (tutor, Bachelor EE)
